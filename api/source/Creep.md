@@ -987,7 +987,7 @@ ERR_NO_BODYPART | There are no <code>RANGED_ATTACK</code> body parts in this cre
 
 ```javascript
 const targets = creep.room.find(FIND_STRUCTURES, {
-    filter: object => object.hits < object.hitsMax
+    filter: object => CONSTRUCTION_COST[object.structureType] && object.hits < object.hitsMax
 });
 
 targets.sort((a,b) => a.hits - b.hits);
@@ -999,7 +999,7 @@ if(targets.length > 0) {
 }
 ```
 
-Repair a damaged structure using carried energy. Requires the <code>WORK</code> and <code>CARRY</code> body parts. The target has to be within 3 squares range of the creep.
+Repair a damaged constructable structure using carried energy. Requires the <code>WORK</code> and <code>CARRY</code> body parts. The target has to be within 3 squares range of the creep.
 
 {% api_method_params %}
 target : <a href="#Structure">Structure</a>
@@ -1015,7 +1015,7 @@ OK | The operation has been scheduled successfully.
 ERR_NOT_OWNER | You are not the owner of this creep.
 ERR_BUSY | The creep is still being spawned.
 ERR_NOT_ENOUGH_RESOURCES | The creep does not carry any energy.
-ERR_INVALID_TARGET | The target is not a valid structure object.
+ERR_INVALID_TARGET | The target cannot be repaired with this method.
 ERR_NOT_IN_RANGE | The target is too far away.
 ERR_NO_BODYPART | There are no <code>WORK</code> body parts in this creep’s body.
 {% endapi_return_codes %}
