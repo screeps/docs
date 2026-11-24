@@ -36,7 +36,7 @@ One of the <code>STRUCTURE_*</code> constants.
 
 
 
-Destroy this structure immediately.
+Schedule destruction of a constructable structure in a room you control.
 
 
 
@@ -45,8 +45,9 @@ Destroy this structure immediately.
 One of the following codes:
 {% api_return_codes %}
 OK | The operation has been scheduled successfully.
-ERR_NOT_OWNER | You are not the owner of this structure.
-ERR_BUSY | Hostile creeps are in the room.
+ERR_INVALID_TARGET | This structure cannot be destroyed with this method.
+ERR_NOT_OWNER | You do not control the room.
+ERR_BUSY | Hostile creeps or power creeps are in the room.
 {% endapi_return_codes %}
 
 
