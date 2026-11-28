@@ -124,6 +124,9 @@ The formula:
 Math.ceil( amount * ( 1 - Math.exp(-distanceBetweenRooms/30) ) )
 ```
 
+`distanceBetweenRooms` is the linear distance between the rooms, as returned by <a href="#Game.map.getRoomLinearDistance"><code>Game.map.getRoomLinearDistance</code></a> without the `continuous` parameter. It does not wrap around the world edges.
+It does not depend on the chain of [terminal nodes](#StructureTerminalNode) connecting the rooms either, and this method does not check whether the rooms are connected.
+
 {% api_method_params %}
 amount : number
 Amount of resources to be sent.
@@ -262,7 +265,8 @@ Game.market.deal('57cd2b12cda69a004ae223a3', 1000, "W1N1");
 
 ```javascript
 const amountToBuy = 2000, maxTransferEnergyCost = 500;
-const orders = Game.market.getAllOrders({type: ORDER_SELL, resourceType: RESOURCE_GHODIUM});
+// only orders that the terminal in W1N1 can deal this tick
+const orders = Game.market.getAllOrders({type: ORDER_SELL, resourceType: RESOURCE_GHODIUM}, 'W1N1');
 
 for(let i=0; i<orders.length; i++) {
     const transferEnergyCost = Game.market.calcTransactionCost(
@@ -276,6 +280,8 @@ for(let i=0; i<orders.length; i++) {
 ```
 
 Execute a trade deal from your Terminal in <code>yourRoomName</code> to another player's Terminal using the specified buy/sell order. Your Terminal will be charged energy units of transfer cost regardless of the order resource type. You can use <a href="#calcTransactionCost"><code>Game.market.calcTransactionCost</code></a> method to estimate it. When multiple players try to execute the same deal, the one with the shortest distance takes precedence. You cannot execute more than 10 deals during one tick.
+
+For orders of room resources, the order's room has to be connected to <code>yourRoomName</code> in the current tick, see <a href="#Game.map.hasTerminalConnection"><code>Game.map.hasTerminalConnection</code></a>. Use the <code>roomName</code> argument of <a href="#Game.market.getAllOrders"><code>Game.market.getAllOrders</code></a> to list only such orders.
 
 {% api_method_params %}
 orderId : string
@@ -299,6 +305,7 @@ ERR_NOT_ENOUGH_RESOURCES | You don't have enough credits or resource units.
 ERR_FULL | You cannot execute more than 10 deals during one tick.
 ERR_INVALID_ARGS | The arguments provided are invalid.
 ERR_TIRED | The target terminal is still cooling down.
+ERR_NO_PATH | The order's room is not connected to your room in this tick.
 {% endapi_return_codes %}
 
 
@@ -331,7 +338,7 @@ ERR_INVALID_ARGS | The arguments provided are invalid.
 
 
 
-{% api_method Game.market.getAllOrders '[filter]' 3 %}
+{% api_method Game.market.getAllOrders '[filter], [roomName]' 3 %}
 
 
 ```javascript
@@ -347,6 +354,12 @@ const targetRoom = "W1N1";
 Game.market.getAllOrders(order => order.resourceType == RESOURCE_GHODIUM &&
 	order.type == ORDER_SELL &&
     Game.market.calcTransactionCost(1000, targetRoom, order.roomName) < 500); // slow
+```
+
+```javascript
+// orders that a terminal in W1N1 could deal this tick, and orders of account-bound resources;
+// W1N1 needs neither vision nor a terminal
+Game.market.getAllOrders({type: ORDER_SELL, resourceType: RESOURCE_GHODIUM}, 'W1N1');
 ```
 
 ```javascript
@@ -387,6 +400,9 @@ Get other players' orders currently active on the market. This method supports i
 {% api_method_params %}
 filter (optional) : object, function
 An object or function that will filter the resulting list using the <a href="https://lodash.com/docs#filter"><code>lodash.filter</code></a> method.
+===
+roomName (optional) : string
+If specified, only orders of room resources in rooms connected to this room in the current tick are returned, see <a href="#Game.map.hasTerminalConnection"><code>Game.map.hasTerminalConnection</code></a>. Orders in this room itself are always returned. The room needs neither vision nor a terminal. Orders of account-bound resources are returned regardless of the room. If the room name is invalid or lies outside the world, no orders of room resources are returned.
 {% endapi_method_params %}
 
 

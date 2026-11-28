@@ -183,10 +183,10 @@ ERR_NO_PATH | Path can not be found.
 ```javascript
 Game.map.getRoomLinearDistance('W1N1', 'W4N2'); // 3
 Game.map.getRoomLinearDistance('E65S55','W65S55', false) // 131
-Game.map.getRoomLinearDistance('E65S55','W65S55', true) // 11
+Game.map.getRoomLinearDistance('E65S55','W65S55', true) // 11, deprecated
 ```
 
-Get the linear distance (in rooms) between two rooms. You can use this function to estimate the energy cost of sending resources through terminals, or using observers and nukes.
+Get the linear distance (in rooms) between two rooms. You can use this function to estimate the energy cost of sending resources through terminals, or the range of observers and nukes.
 
 {% api_method_params %}
 roomName1 : string
@@ -196,7 +196,7 @@ roomName2 : string
 The name of the second room.
 ===
 continuous (optional) : boolean
-Whether to treat the world map continuous on borders. Set to true if you want to calculate the trade or terminal send cost. Default is false.
+Deprecated and will be removed. Whether to treat the world map continuous on borders. Default is false.
 {% endapi_method_params %}
 
 
@@ -273,6 +273,40 @@ One of the following string values:
 
 Returns the world size as a number of rooms between world corners. For example, for a world with rooms from W50N50 
 to E50S50 this method will return 102.
+
+{% api_method Game.map.hasTerminalConnection 'roomName1, roomName2' 0 %}
+
+```javascript
+if(Game.map.hasTerminalConnection('W1N1', 'W5N3')) {
+    Game.rooms['W1N1'].terminal.send(RESOURCE_UTRIUM, 100, 'W5N3');
+}
+```
+
+```javascript
+// rooms connected to W1N1 among the rooms that have your terminals
+const connected = _.filter(Game.rooms, room => room.terminal && room.terminal.my &&
+    Game.map.hasTerminalConnection('W1N1', room.name));
+```
+
+Check whether terminals in the two rooms can trade with each other in the current tick, using [`StructureTerminal.send`](#StructureTerminal.send) or [`Game.market.deal`](#Game.market.deal). Neither room needs vision or a terminal.
+
+A room is connected to itself and to the rooms that share a side with it. Other rooms are connected when each of them shares a side with a room that has an active [terminal node](#StructureTerminalNode), and these two nodes belong to one chain of active nodes in rooms sharing sides. The terminal rooms' own nodes do not count, and rooms that only meet at a corner are not joined. The chain can't leave the world.
+
+The result is fixed for the tick: it is based on the nodes that were active at the start of the tick.
+
+{% api_method_params %}
+roomName1 : string
+The name of the first room.
+===
+roomName2 : string
+The name of the second room.
+{% endapi_method_params %}
+
+
+### Return value
+
+A boolean value. It is `false` when a room name is invalid or the room lies outside the world.
+
 
 {% api_method Game.map.isRoomAvailable 'roomName' 2 '{"deprecated": "Please use [`Game.map.getRoomStatus`](#Game.map.getRoomStatus) instead."}'%}
 

@@ -60,7 +60,7 @@ ERR_BUSY | Hostile creeps or power creeps are in the room.
 
 
 
-Check whether this structure can be used. If room controller level is insufficient, then this method will return false, and the structure will be highlighted with red in the game.
+Check whether this structure can be used. If room controller level is insufficient, then this method will return false, and the structure will be highlighted with red in the game. A [terminal node](#StructureTerminalNode) can be used while it is active: it is inactive while it regrows after a respawn.
 
 
 

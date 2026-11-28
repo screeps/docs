@@ -120,6 +120,7 @@ Prototypes:
   - StructureSpawnSpawning.md
   - StructureStorage.md
   - StructureTerminal.md
+  - StructureTerminalNode.md
   - StructureTower.md
   - StructureWall.md
   - Tombstone.md

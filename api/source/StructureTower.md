@@ -141,7 +141,7 @@ ERR_RCL_NOT_ENOUGH | Room Controller Level insufficient to use this structure.
 
 
 
-Remotely repair any structure in the room.
+Remotely repair a structure in the room whose type appears in `CONSTRUCTION_COST`.
 
 {% api_method_params %}
 target : <a href="#Structure">Structure</a>
@@ -156,7 +156,7 @@ One of the following codes:
 OK | The operation has been scheduled successfully.
 ERR_NOT_OWNER | You are not the owner of this structure.
 ERR_NOT_ENOUGH_ENERGY | The tower does not have enough energy.
-ERR_INVALID_TARGET | The target is not a valid repairable object.
+ERR_INVALID_TARGET | The target is not a valid repairable object, for example a terminal node.
 ERR_RCL_NOT_ENOUGH | Room Controller Level insufficient to use this structure.
 {% endapi_return_codes %}
 
