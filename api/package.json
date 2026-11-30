@@ -11,7 +11,7 @@
     "version": "8.1.2"
   },
   "dependencies": {
-    "@screeps/common": "2.16.1",
+    "@screeps/common": "2.17.0",
     "cheerio": "1.2.0",
     "hexo": "8.1.2",
     "hexo-renderer-dartsass": "1.2.0",
