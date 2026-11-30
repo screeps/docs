@@ -29,5 +29,10 @@
     "generate": "hexo clean && hexo generate",
     "generate-watch": "hexo generate --watch",
     "server": "hexo server"
+  },
+  "allowScripts": {
+    "hexo-util@3.3.0": true,
+    "hexo-util@4.0.0": true,
+    "@parcel/watcher@2.6.0": true
   }
 }

@@ -36,5 +36,10 @@
     "generate-watch": "hexo generate --watch",
     "server": "hexo server",
     "verify": "node tools/verify-build.js"
+  },
+  "allowScripts": {
+    "hexo-util@3.3.0": true,
+    "hexo-util@2.7.0": true,
+    "hexo-util@4.0.0": true
   }
 }
