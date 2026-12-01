@@ -149,7 +149,7 @@ const targets = [
 const closest = creep.pos.findClosestByPath(targets);
 ```
 
-Find an object with the shortest path from the given position. Uses <a href="http://en.wikipedia.org/wiki/Jump_point_search" target="_blank">Jump Point Search algorithm</a> and <a href="http://en.wikipedia.org/wiki/Dijkstra">Dijkstra's algorithm</a>.
+Find an object with the shortest path from the given position. Uses <a href="http://en.wikipedia.org/wiki/Jump_point_search" target="_blank">Jump Point Search algorithm</a>.
 
 {% api_method_params %}
 type : number
@@ -159,22 +159,12 @@ objects : array
 An array of room's objects or <a href="#RoomPosition">RoomPosition</a> objects that the search should be executed against.
 ===
 opts (optional) : object
-An object containing pathfinding options (see <a href="#Room.findPath">Room.findPath</a>), or one of the following:
+An object containing pathfinding options (see <a href="#Room.findPath">Room.findPath</a>), or the following:
 					<ul>
 						<li>
 							<div class="api-arg-title">filter</div>
 							<div class="api-arg-type">object, function, string</div>
 							<div class="api-arg-desc">Only the objects which pass the filter using the <a href="https://lodash.com/docs#filter">Lodash.filter</a> method will be used.</div>
-						</li>
-						<li>
-							<div class="api-arg-title">algorithm</div>
-							<div class="api-arg-type">string</div>
-							<div class="api-arg-desc">One of the following constants:
-								<ul>
-									<li><code>astar</code> is faster when there are relatively few possible targets;</li>
-									<li><code>dijkstra</code> is faster when there are a lot of possible targets or when the closest target is nearby.</li>
-								</ul>
-								The default value is determined automatically using heuristics.</div>
 						</li>
 					</ul>
 
@@ -299,7 +289,7 @@ if( path.length ) {
 }
 ```
 
-Find an optimal path to the specified position using <a href="http://en.wikipedia.org/wiki/Jump_point_search" target="_blank">Jump Point Search algorithm</a>. This method is a shorthand for <a href="#Room.findPath">Room.findPath</a>. If the target is in another room, then the corresponding exit will be used as a target.
+Find an optimal path to the specified position using <a href="http://en.wikipedia.org/wiki/Jump_point_search" target="_blank">Jump Point Search algorithm</a>. This method is a shorthand for <a href="#Room.findPath">Room.findPath</a>. If the target is in another room, the search spans multiple rooms, and the returned path ends at the exit from the current room.
 
 {% api_method_params %}
 x : number

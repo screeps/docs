@@ -139,19 +139,3 @@ property | description
 `ops` | Total number of operations performed before this path was calculated.
 `cost` | The total cost of the path as derived from `plainCost`, `swampCost` and any given CostMatrix instances.
 `incomplete` | If the pathfinder fails to find a complete path, this will be true. Note that `path` will still be populated with a partial path which represents the closest path it could find given the search parameters.			
-
-
-{% api_method PathFinder.use 'isEnabled' 0 '{"deprecated": true}' %} 
-
-```javascript
-PathFinder.use(true);
-Game.creeps.John.moveTo(Game.spawns['Spawn1']);
-```
-
-Specify whether to use this new experimental pathfinder in game objects methods. This method should be invoked every tick. It affects the following methods behavior: <a href="#Room.findPath"><code>Room.findPath</code></a>, <a href="#RoomPosition.findPathTo"><code>RoomPosition.findPathTo</code></a>, <a href="#RoomPosition.findClosestByPath"><code>RoomPosition.findClosestByPath</code></a>, <a href="#Creep.moveTo"><code>Creep.moveTo</code></a>.
-
-{% api_method_params %}
-isEnabled : boolean
-Whether to activate the new pathfinder or deactivate. The default is `true`.
-{% endapi_method_params %}
-
