@@ -27,7 +27,7 @@ Connectivity is fixed for each tick: all checks in a tick use the nodes that wer
 
 Creeps can damage nodes with melee and targeted ranged attacks, and towers and nukes can damage them as well. Players cannot repair, dismantle or destroy a node. Instead, a node repairs itself by `TERMINAL_NODE_REPAIR_PER_TICK` hits every tick, even in rooms without players, and stays active while damaged.
 
-A destroyed node leaves an ordinary [ruin](#Ruin), which decays in 500 ticks. A nuke leaves no ruin. When a tick begins with neither a node nor its ruin in the room, a new node appears at a random wall tile that has a plain or swamp tile among its eight neighbors and keeps a distance of at least 3 tiles from portals, deposits, power banks, sources, minerals, controllers and keeper lairs. The new node is inactive, has `TERMINAL_NODE_REPAIR_PER_TICK` hits and regrows by the same amount every tick. It becomes active when it reaches full hits, 4,999 ticks after it appears, and relays transfers from the next tick.
+A destroyed node leaves an ordinary [ruin](#Ruin), which decays in 500 ticks. A nuke leaves no ruin. When a tick begins with neither a node nor its ruin in the room, a new node appears at a random wall tile that has a plain or swamp tile among its eight neighbors and keeps a distance of at least 3 tiles from portals, deposits, power banks, sources, minerals, controllers and keeper lairs. If the room has no such tile, the minimum distance is reduced to 2 tiles. The new node is inactive, has `TERMINAL_NODE_REPAIR_PER_TICK` hits and regrows by the same amount every tick. It becomes active when it reaches full hits, 4,999 ticks after it appears, and relays transfers from the next tick.
 
 <table class="table gameplay-info">
     <tbody>
